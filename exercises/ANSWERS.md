@@ -16,9 +16,11 @@ Mã sinh viên: 2A202603397
 
 ## Bài 2 · Visibility & attribution
 
-1. 
-2. 
-3. 
+1. **Tenant tốn nhất tháng này (prod):** `acme` đứng đầu với `$0.1320` (`40.8%`), tiếp theo là `lawfirm` (`$0.1160`, `35.8%`) và `startup_x` (`$0.0487`, `15.1%`). Nhóm `(untagged)` chiếm `$0.0270` (`8.3%`), khiến câu trả lời chưa tuyệt đối chính xác — nếu phần untagged này thuộc về `lawfirm` thì `lawfirm` (`$0.1160 + $0.0270 = $0.1430`) sẽ vượt `acme`.
+2. **Luật ở gateway để `untagged_share` về 0 mà không chặn nhầm:**
+   - Gắn tag mặc định từ thông tin xác thực (API key / JWT / service account) ở tầng gateway (ví dụ suy ra `user_id` và `tenant` từ API key), chỉ từ chối (`400 Bad Request`) ở môi trường `prod` nếu thiếu tag bắt buộc không thể suy ra (như `feature`).
+   - Hoặc áp dụng chế độ **warn-only / shadow** ở `dev`/`staging` và **enforce** dần theo từng service trên `prod` sau khi đã có default fallback.
+3. **Showback hay chargeback trước?** Nên bắt đầu bằng **showback** vì hiện vẫn còn `5.8%` spend prod thiếu tag bắt buộc và `8.3%` chưa gắn được tenant. **Rủi ro của showback:** các team không chịu áp lực tài chính trực tiếp nên có thể ít động lực tối ưu hoặc sửa tag (cần kết hợp review định kỳ và đặt ngưỡng cảnh báo).
 
 ## Bài 3 · Routing & cascade theo Pareto
 
