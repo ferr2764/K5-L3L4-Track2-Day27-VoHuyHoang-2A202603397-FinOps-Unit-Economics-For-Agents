@@ -48,10 +48,10 @@ Mã sinh viên: 2A202603397
 
 ## Bài 6 · Log sampling
 
-1. 
-2. 
-3. 
-4. 
+1. **Mức giảm volume:** Từ `50,000` log còn `8,538`, tức giảm **`5.9×`** (khoảng `82.9%`). Mức này thấp hơn `10–100×` vì policy giữ 100% trace có `WARN`/`ERROR`, chậm hơn 10 giây hoặc cost trên `$1`; các trace ngoại lệ này làm tăng lượng log được giữ.
+2. Dùng chung `bucket(trace_id)` để quyết định nhất quán cho mọi log trong một trace. Nhờ vậy, khi trace được lấy mẫu, vẫn còn đầy đủ chuỗi bước và tool calls để debug; tung đồng xu riêng cho từng log có thể làm trace bị khuyết đoạn.
+3. Head sampling quyết định trước khi biết kết quả cuối của trace, nên có thể loại bỏ trace trước khi phát hiện trace đó chậm hơn 10 giây hoặc tổng cost vượt `$1`. Tail sampling giữ trace sau khi các thuộc tính đó đã được xác định.
+4. Có thể tăng tỷ lệ `INFO`/`DEBUG` cho trace bình thường hoặc lấy mẫu theo feature/tenant cần điều tra, đồng thời đặt ngân sách ingest/index và theo dõi volume. Thay đổi tỷ lệ có thể thực hiện có thời hạn trong một đợt debug rồi trả về mức mặc định.
 
 ## Bài 7 · Cut-validation gate
 
