@@ -41,10 +41,10 @@ Mã sinh viên: 2A202603397
 
 ## Bài 5 · Semantic-cache trap
 
-1. 
-2. 
-3. 
-4. (tuỳ chọn)
+1. **False-hit rate ở ngưỡng `0.85`:** Có `8` cache hit, trong đó `7` hit sai, nên false-hit rate là **`7/8 = 87.5%`** (hiển thị làm tròn thành `88%`). Khách có thể nhận nhầm thông tin của đơn hàng hoặc mã giảm giá khác, dẫn đến quyết định sai và mất niềm tin.
+2. **Tăng ngưỡng lên `0.95` không phải lời giải tốt:** Trên tập này, ngưỡng `0.95` cho `0` hit, nên chặn được hit sai nhưng cũng không tận dụng được cache cho paraphrase đúng. Ngưỡng similarity không nhận biết được mã đơn nào đang được hỏi.
+3. **Giới hạn của entity guard:** Guard chặn được các near-miss có entity chứa chữ số, nhưng bỏ sót khác biệt không có chữ số, chẳng hạn phủ định “có” và “không” hoặc ngày tháng viết bằng chữ. Vì vậy, entity guard chưa đủ để bảo đảm hai câu có cùng ý nghĩa.
+4. (tuỳ chọn) **Embedding thật:** Chưa đo; kết quả hiện tại dùng embedding character trigram offline. Cần chạy lại tập cặp với embedding thật mới kết luận được paraphrase gần hơn làm bẫy near-miss nhẹ đi hay nặng thêm.
 
 ## Bài 6 · Log sampling
 
