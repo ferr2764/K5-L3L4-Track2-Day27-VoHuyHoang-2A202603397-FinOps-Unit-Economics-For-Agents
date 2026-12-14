@@ -55,7 +55,7 @@ Mã sinh viên: 2A202603397
 
 ## Bài 7 · Cut-validation gate
 
-1. 
-2. 
-3. 
-4. 
+1. **Ứng viên rẻ nhất:** `100% Haiku 5.5`, giảm cost per resolved ticket **94%**, nhưng bị loại vì eval score `0.818` thấp hơn mức tối thiểu và giảm `0.102` so với baseline `0.920`, vượt mức regression cho phép. Rẻ hơn không đạt yêu cầu chất lượng.
+2. **Scale-to-zero:** Ứng viên giữ eval `0.920` và giảm cost `17%`, nhưng p95 latency `9,400 ms` và p95 TTFT `8,900 ms` đều vượt SLO. Có thể giữ các instance ấm trong giờ cao điểm, rồi scale-to-zero ngoài giờ khi không cần đáp ứng TTFT nhanh; cũng có thể dùng minimum warm capacity nhỏ để hạn chế cold start.
+3. Ứng viên `order ID` lên đầu prompt làm cost **tăng 11%**, nên không tạo ra khoản tiết kiệm để đánh đổi lấy thay đổi/rủi ro triển khai. Gate yêu cầu cost per resolved ticket phải thấp hơn baseline; cost bằng hoặc cao hơn đều không phải một lần cắt cost thành công.
+4. Gắn gate vào CI hoặc bước phát hành cấu hình model/router, chạy trên mọi ứng viên trước canary/production. Cho phép override có kiểm soát bởi người chịu trách nhiệm chất lượng và SLO (ví dụ tech lead/on-call owner), kèm lý do, thời hạn và ghi nhận để review; không nên cho phép bỏ qua gate âm thầm.
