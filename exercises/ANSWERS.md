@@ -34,10 +34,10 @@ Mã sinh viên: 2A202603397
 
 ## Bài 4 · Prompt caching
 
-1. 
-2. 
-3. 
-4. (tuỳ chọn)
+1. **Hit rate hoà vốn (Sonnet):** TTL 5 phút là **`20.8%`**, TTL 1 giờ là **`51.3%`**. Nên trả thêm cho TTL 1 giờ khi traffic theo đợt thưa (khoảng cách giữa các request > 5 phút nhưng < 1 giờ, ví dụ batch/agent chạy theo phiên) và hit rate thực tế vượt `51.3%` để bù được write premium `2.0x`.
+2. **Vì sao "order ID lên đầu" làm hit rate gần như về 0 mà vẫn phải trả write premium:** Prefix cache khớp theo từng token tính từ đầu prompt. Khi đặt `order_id` (biến đổi theo từng đơn) lên đầu, toàn bộ prefix phía sau (`system`, `policy`, `tools`) đều bị lệch khoá cache → mỗi `order_id` mới đều bị **miss** và phải **ghi cache mới** với giá write premium (`1.25x` hoặc `2.0x`), vừa tốn tiền ghi vừa gần như không đọc lại được.
+3. **Tỉ lệ output sau khi cache & đòn bẩy tiếp theo:** Output (`500 × $10 / 1M = $0.00500`) chiếm **`49.8%`** (~50%) tổng cost sau khi cache (`$0.01004/req`). Đòn bẩy tiếp theo là **giảm output tokens** (rút gọn format trả lời, dừng sớm) và **model routing / cascade** (chuyển các câu dễ sang model rẻ hơn).
+4. (tuỳ chọn) Chưa thực hiện.
 
 ## Bài 5 · Semantic-cache trap
 
