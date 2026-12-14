@@ -24,10 +24,13 @@ Mã sinh viên: 2A202603397
 
 ## Bài 3 · Routing & cascade theo Pareto
 
-1. 
-2. 
-3. 
-4. 
+1. **Ngưỡng chọn với gate 90%:** Ngưỡng `0.6` (`resolution 90.5%`, `$0.00199/resolved`). So với baseline 100% Sonnet (`$0.00819/resolved`), ngưỡng này tiết kiệm **~75.7%** cost per resolved ticket (`(0.00819 - 0.00199) / 0.00819`).
+2. **Khi `human_cost_usd=1.5`:** Ngưỡng tối ưu nhảy lên **`1.0`** (`resolution 98.3%`, `$0.03454/resolved`) — tức là escalate 100% sang Sonnet. Vì chi phí human escalation (`$1.50/ticket`) đắt gấp hàng trăm lần phí gọi Sonnet (~`$0.008`), nên chỉ cần giữ được thêm vài % ticket resolved bằng Sonnet đã tiết kiệm hơn rất nhiều so với để lọt ticket sang người xử lý.
+3. **Ngưỡng cascade đắt hơn gọi thẳng Sonnet:** Tại ngưỡng **`1.0`** (`$0.00860/resolved` > `$0.00819/resolved` của Sonnet-only). Lý do: mọi ticket đều bị escalate nên phải **trả cả hai lần call** (Haiku + Sonnet) nhưng resolution rate vẫn chỉ bằng Sonnet (`98.3%`), phần chênh `$0.00041/resolved` chính là phí gọi Haiku bị dư.
+4. **Cần kiểm thêm trước khi đưa vào production:**
+   - **Calibration của `small_confidence`** trên dữ liệu thực tế (phân phối ticket khó/dễ và độ tin cậy của Haiku có thể khác tập giả lập).
+   - **Latency (p95/p99):** các ticket bị escalate phải chờ cả Haiku lẫn Sonnet tuần tự.
+   - **Shadow/canary rollout** trên traffic thật và **eval gate tự động** trước khi chốt ngưỡng.
 
 ## Bài 4 · Prompt caching
 
